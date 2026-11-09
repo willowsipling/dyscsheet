@@ -17,353 +17,90 @@
 <body class="page">
   <p class="page-nav"><a href="./">← Back to dyscsheet</a> · <a href="crosstabs.html">Crosstabs</a> · <a href="gamma.html">Gamma</a> · <a href="about.html">About</a></p>
 
-  <!-- Private preview (see dyscsheet-data.js): the public sees "Coming soon" until these docs go live. -->
-  <div class="coming-soon">
-    <h1>Documentation / How To</h1>
-    <p>Coming soon!</p>
-  </div>
-
-<h2>Formulas</h2>
-<h3>Measures of Central Tendency</h3>
-<p>Median Location:</p>
-<p>\[ median location = (n+1) / 2 \]</p>
-<p>Median when the location falls between two scores:</p>
-<p>\[ a + b / 2 \]</p>
-<p>Mean:</p>
-<p>\[ \bar{X} = \frac{\sum x} {n} \]</body></p>
-<p>Range</p>
-<p>\[ Range = X_{Max} - X_{Min} \]</p>
-<p>Interquartile Range:</p>
-<p></p>\[ IRQ = X_{Q3} - X_{Q1} \]</html></p>
-Interquartile range
-
-\[ IRQ = X_{Q3} - X_{Q1} \]
-
-\[ IQR = X_{Q3} - X_{Q1} \]
-
-Average deviation (Module 4)
-
-\[ \bar{D} = \frac{\sum(x - \bar{X})}{n} \]
-
-Variance
-
-\[ \bar{D} = \frac{\sum(x - \bar{X})^2}{n-1} \]
-
-\[ s^2 = \frac{\sum(x-\bar{X})^2}{n-1} \]
-
-Standard deviation
-
-\[ s = \sqrt{\frac{\sum(x-\bar{X})^2}{n-1}} \]
-
-<h3>Module 5: Probability and Hypothesis Testing
-
-Probability (Module 5)
-
-\[ P = \frac{\text{Number of times x occurs}}{\text{Total number of events}} \]
-
-Bounding rule (Module 5)
-
-\[ 0 < P < 1 \]
-
-Odds (Module 5)
-
-\[ Odds(A) = \frac{ProbA}{Prob(NotA)} \]
-
-\[ Odds = \frac{Prob}{(1-Prob)} \]
-
-Hypotheses (Module 5)
-
-\[ H_0: \mu_1 = \mu_2 \]
-
-\[ H_1: \mu_1 < \mu_2 \]
-
-z-score (Module 5)
-
-\[ z = \frac{(x-\bar X)}{s} \]
-
-<h3>Module 6: Testing for Significance</h3>
-
-Confidence interval for a mean (Module 6)
-
-\[ CI = \bar{X} \pm t_a(\frac{S}{\sqrt{n-1}}) \]
-
-Degrees of freedom
-
-Confidence interval for a proportion (Module 6)
-
-\[ CI = p\pm t_a\sqrt\frac{p(1-p)}{n} \]
-
-Confidence level (Module 6)
-
-Confidence level \( = 1 - \alpha \), so \( \alpha = .05 = 95\% \) and \( \alpha = .01 = 99\% \)
-
-One-sample t-test (Module 6)
-
-\[ t = \dfrac{\bar{x} - \mu}{s / \sqrt{n}} \]
-
-\( H_0 \) = the two means are equal, or \( \bar{X} = \mu \)
-
-\( H_1 \) = the two means are not equal, or \( \bar{X} \ne \mu \)
-
-Critical values
-
-95%: one-tailed 1.65, two-tailed 1.96
-
-99%: one-tailed 2.33, two-tailed 2.58
-
-<h3>Module 7: Chi-Square and Measures of Association</h3>
-
-Chi-square (Module 7)
-
-\[ \chi ^{2} = \sum \dfrac{( f _{o} - f _{e} ) ^{2}}{f _{e}} \]
-
-Frequency expected (Module 7)
-
-\[ f _{e} = \dfrac{R M \times C M}{n} \]
-
-Degrees of freedom for a crosstab (Module 7)
-
-\[ df=(R-1)\times(C-1) \]
-
-Cell percentage (Module 7)
-
-\[ cell \; \% = \dfrac {cell \; count}{column \; total} \times 100 \]
-
-Phi, 2x2 tables (Module 7)
-
-\[ \phi = \sqrt{\frac{\chi^2}{n}} \]
-
-Cramer's V, larger than 2x2 (Module 7)
-
-\[ V = \sqrt{\frac{\chi^2}{n(k-1)}} \]
-
-Gamma, ordinal by ordinal (Module 7)
-
-\[ \gamma = \frac{CP-DP}{CP+DP} \]
-
-<h3>Module 8: Indices and Factor Analysis</h3>
-
-Index (Module 8)
-
-\[ Index = (\sum x_1, x_2, ... , x_k) - X_{\sum min} \]
-
-Scale (Module 8)
-
-\[ Scale = [\sum (x_1 \times x_{1w}), (x_2 \times x_{2w}), ..., x_k] - x_{\sum min} \]
-
-
-
-
-
-  <div class="docs-content">
   <h1>Documentation / How To</h1>
 
-  <nav aria-label="On this page">
-    <ul>
-      <li><a href="#start">Getting started</a></li>
-      <li><a href="#toolbar">The toolbar</a></li>
-      <li><a href="#wrap">Using the wrap tools</a></li>
-      <li><a href="#room">Making room inside a root or fraction</a></li>
-      <li><a href="#tidy">Tidy fraction</a></li>
-      <li><a href="#steps">Showing your work step by step</a></li>
-      <li><a href="#output">LaTeX/MathJax output and Obsidian</a></li>
-      <li><a href="#crosstabs">Crosstabs</a></li>
-      <li><a href="#gamma">Gamma</a></li>
-      <li><a href="#formulas">Formulas</a></li>
-      <li><a href="#keys">Keyboard shortcuts</a></li>
-      <li><a href="#refcard">Reference card</a></li>
-    </ul>
-  </nav>
-
-  <h2 id="start">Getting started</h2>
-  <p>The sheet is graph paper: every number, letter or symbol gets its own box, so things stay lined up. Click a box (or use the arrow keys) and type.</p>
-  <ul>
-    <li><strong>Number rows</strong> are for maths. Press Enter to start a new one.</li>
-    <li><strong>Text rows</strong> are for words, like notes to yourself about what a step means.</li>
-    <li>Your work saves in this browser by itself. Use <strong>Save file</strong> to keep a copy on your computer.</li>
-  </ul>
-
-  <h2 id="toolbar">The toolbar</h2>
-  <p>Point at any button, or tab to it with the keyboard, and the strip under the toolbar says what it does and its shortcut. When the cursor is on a symbol in your work, the strip says what that symbol means.</p>
-  <p>File, Edit, View and Sheets are menus at the top, next to the name, like in a Mac app. Click one (or tab to it and press the down arrow) to open it. Each item shows its shortcut on the right.</p>
-  <dl>
-    <dt>File menu</dt>
-    <dd>Start a new sheet, open or save a file, and print.</dd>
-    <dt>Edit menu</dt>
-    <dd>Undo, redo, cut, copy and paste, and Duplicate Line. See <a href="#steps">Showing your work step by step</a>.</dd>
-    <dt>View menu</dt>
-    <dd>Show the finished LaTeX/MathJax version of your work, and zoom the grid.</dd>
-    <dt>Sheets menu</dt>
-    <dd>Switch between the Worksheet, <a href="#crosstabs">Crosstabs</a> and <a href="#gamma">Gamma</a>. Each keeps its own work.</dd>
-    <dt>Wrap</dt>
-    <dd>Roots, fractions, exponents, subscripts, bars, hats and highlights. See <a href="#wrap">Using the wrap tools</a>.</dd>
-    <dt>Symbols</dt>
-    <dd>Greek letters and maths signs. Click one to type it at the cursor. The <a href="#refcard">reference card</a> lists what each one means.</dd>
-    <dt>Sheet</dt>
-    <dd>Add rows above and below the cursor's line, and columns to its left and right. Under the last line there are three more buttons that add to the end of the sheet: 🧮 a number row, 💬 a text row, and ⧉ a copy of the last line.</dd>
-  </dl>
-
-  <h2 id="wrap">Using the wrap tools</h2>
-  <p>There are two ways to use a wrap tool:</p>
-  <ol>
-    <li>Select the cells first (drag across them, or hold Shift and use the arrow keys), then press the tool.</li>
-    <li>Press the tool first, then drag across the cells you want it around.</li>
-  </ol>
-  <p>When the cursor is inside a wrap, it's listed in the Wrap panel, under the buttons. Press the ✕ on it to take the wrap off. What's inside stays.</p>
-
-  <h2 id="room">Making room inside a root or fraction</h2>
-  <ol>
-    <li>Type the extra bits you want to add to the end of the root. Then select by dragging from the start of the root, and press the root button. This extends the root instead of making a double root.</li>
-    <li>Using "Add Column Left/Right" from inside the root also extends the root.</li>
-  </ol>
-
-  <h2 id="tidy">Tidy fraction</h2>
-  <p>If you copy a fraction from the line above and change parts of it, it can end up with leftover blank spaces or a fraction bar that's too long. Select the junk cells of the leftover fraction, then press <strong>Tidy fraction</strong> in the Wrap panel (right after the fraction button). You may have to make judicious use of Undo lol.</p>
-  <p><strong>Note:</strong> it can't tidy a fraction that has another fraction in its top. Sorry!</p>
-
-  <h2 id="steps">Showing your work step by step</h2>
-  <ol>
-    <li>Write the formula on a line.</li>
-    <li>Press <strong>Duplicate Line</strong> in the Edit menu (or Option+D). The line is copied just below, with the cursor in the same place.</li>
-    <li>Change one thing on the new line, like putting in a number, then highlight what you changed.</li>
-    <li>Repeat until you have your answer.</li>
-  </ol>
-  <p>The copy leaves your highlights behind, so each line only highlights its own change.</p>
-
-  <h2 id="output">LaTeX/MathJax output and Obsidian</h2>
-  <p>Tick <strong>Render LaTeX/MathJax Output</strong> in the View menu to see your work as finished, typeset maths below the sheet. Drag the bar at the top of that panel to make it taller or shorter.</p>
-  <p>Tick <strong>Show Obsidian-Friendly MathJax code</strong> in that panel to get code you can paste straight into Obsidian. You'll need to put double <code>$$</code> around it.</p>
-
-  <h2 id="crosstabs">Crosstabs</h2>
-  <p>The <a href="crosstabs.html">Crosstabs</a> page is a crosstab to fill in, for things like a chi-square test. Each box is labelled with what goes in it (f<sub>o</sub>, %, f<sub>e</sub>, χ² part, row margin, column margin, n, and below it ∑ χ², df and critical value), but nothing is worked out for you. Do the working out on the worksheet.</p>
-  <ul>
-    <li><strong>Stacked cells</strong> keeps every number about a cell together in that cell. <strong>Matched tables</strong> gives each quantity its own table, all the same shape.</li>
-    <li>Tick which quantities to show. You can start with just f<sub>o</sub> and add more as you go. Hiding one doesn't delete what you typed.</li>
-    <li>Set the number of rows and columns (2 to 6) in the toolbar. Name them in the table; names update everywhere.</li>
-    <li><strong>Crosshair</strong> (under Modes in the toolbar, off to start with; your browser remembers whether you last left it on or off) turns on all these highlights. Turn it off to practise without them.
-      <ul>
-        <li>The row and column around the box you're in light up, and the box itself turns pink. In matched tables, the same cell lights up in every table.</li>
-        <li>A plum border goes round the boxes that number is made from. Row margin: the f<sub>o</sub>s in that row. Column margin: the f<sub>o</sub>s in that column. n: every margin. %: that cell's f<sub>o</sub> and its column margin. f<sub>e</sub>: that cell's row margin, column margin and n. χ² part: that cell's f<sub>o</sub> and f<sub>e</sub>. ∑ χ²: every χ² part. df: the row and column names. Critical value: df.</li>
-      </ul>
-    </li>
-    <li>The Edit and View menus work like the worksheet's. Undo and Redo cover the whole crosstab, including toolbar changes like size and layout. Cut, Copy and Paste work on the box you're in (on what you've selected, or the whole box). Zoom makes the table bigger or smaller.</li>
-    <li>Crosstabs save in their own file, separate from your worksheet.</li>
-  </ul>
-
-  <h2 id="gamma">Gamma</h2>
-  <p>The <a href="gamma.html">Gamma</a> page is a table to fill in for working out gamma (γ) by hand. Each box is labelled with what goes in it (f<sub>o</sub>, C sum for the concordant cells, CP part, D sum for the discordant cells, DP part, and below it CP, DP, CP − DP, CP + DP and γ). CP and DP are the concordant and discordant pairs. Nothing is worked out for you.</p>
-  <ul>
-    <li>It has the same layouts, sizes, and Edit and View menus as Crosstabs.</li>
-    <li><strong>Crosshair</strong> (under Modes in the toolbar, off to start with; your browser remembers whether you last left it on or off) turns on all the highlights below: the row and column around the box you're in, the box itself in pink, the shaded group and the plum borders. Turn it off to practise without them.</li>
-    <li>Click into a concordant or discordant box and that cell's group is shaded blue: the cells below and to the right for concordant, above and to the right for discordant.</li>
-    <li>In a C or D sum box, the f<sub>o</sub> boxes in that group also get a plum border. In a CP or DP part box, the plum border goes round that cell's own f<sub>o</sub> and its sum. Below the table, CP borders every CP part, DP every DP part, CP − DP and CP + DP border CP and DP, and γ borders CP − DP and CP + DP.</li>
-    <li>A cell with no group (for example, nothing to its right) has no box for it.</li>
-    <li>Tab moves through the boxes in the order of the method: every f<sub>o</sub>, then concordant starting at the top-left cell (across each row, then down), then discordant starting at the bottom-left cell (across each row, then up), then CP, DP and γ. Shift+Tab goes back. You can still click any box.</li>
-    <li>Gamma sheets save in their own file, separate from crosstabs and your worksheet.</li>
-  </ul>
-
   <h2 id="formulas">Formulas</h2>
-  <p>These are the formulas for the boxes on the Crosstabs and Gamma pages. Work them out on the worksheet.</p>
 
-  <h3>Crosstabs (chi-square)</h3>
+  <h3>Measures of Central Tendency</h3>
   <dl>
-    <dt>Row margin</dt>
-    <dd>\[ \text{row margin} = \sum f_o \text{ in that row} \]</dd>
-    <dt>Column margin</dt>
-    <dd>\[ \text{column margin} = \sum f_o \text{ in that column} \]</dd>
-    <dt>n</dt>
-    <dd>\[ n = \sum \text{row margins} = \sum \text{column margins} \]</dd>
-    <dt>% (column percent)</dt>
-    <dd>\[ \% = \frac{f_o}{\text{column margin}} \times 100 \]</dd>
-    <dt>f<sub>e</sub> (expected)</dt>
-    <dd>\[ f_e = \frac{\text{row margin} \times \text{column margin}}{n} \]</dd>
-    <dt>χ² part</dt>
-    <dd>\[ \chi^2 \text{ part} = \frac{(f_o - f_e)^2}{f_e} \]</dd>
-    <dt>∑ χ²</dt>
-    <dd>\[ \chi^2 = \sum \frac{(f_o - f_e)^2}{f_e} \]</dd>
-    <dt>df</dt>
-    <dd>\[ \text{df} = (r - 1)(c - 1) \]
-      <p>r is the number of rows and c is the number of columns.</p></dd>
-    <dt>Critical value</dt>
-    <dd>Look it up in a chi-square table, using your df and your alpha (often \(\alpha = 0.05\)). If \(\chi^2\) is bigger than the critical value, reject the null hypothesis.</dd>
+    <dt>Median Location</dt>
+    <dd>\[ median location = (n+1) / 2 \]</dd>
+    <dt>Median when the location falls between two scores</dt>
+    <dd>\[ a + b / 2 \]</dd>
+    <dt>Mean</dt>
+    <dd>\[ \bar{X} = \frac{\sum x} {n} \]</dd>
+    <dt>Range</dt>
+    <dd>\[ Range = X_{Max} - X_{Min} \]</dd>
+    <dt>Interquartile Range</dt>
+    <dd>\[ IQR = X_{Q3} - X_{Q1} \]</dd>
+    <dt>Average deviation (Module 4)</dt>
+    <dd>\[ \bar{D} = \frac{\sum(x - \bar{X})}{n} \]</dd>
+    <dt>Variance</dt>
+    <dd>\[ \bar{D} = \frac{\sum(x - \bar{X})^2}{n-1} \]
+      \[ s^2 = \frac{\sum(x-\bar{X})^2}{n-1} \]</dd>
+    <dt>Standard deviation</dt>
+    <dd>\[ s = \sqrt{\frac{\sum(x-\bar{X})^2}{n-1}} \]</dd>
   </dl>
 
-  <h3>Gamma</h3>
+  <h3>Module 5: Probability and Hypothesis Testing</h3>
   <dl>
-    <dt>C sum (concordant)</dt>
-    <dd>\[ \text{C sum} = \sum f_o \text{ below and to the right} \]</dd>
-    <dt>CP part</dt>
-    <dd>\[ \text{CP part} = f_o \times \text{C sum} \]</dd>
-    <dt>D sum (discordant)</dt>
-    <dd>\[ \text{D sum} = \sum f_o \text{ above and to the right} \]</dd>
-    <dt>DP part</dt>
-    <dd>\[ \text{DP part} = f_o \times \text{D sum} \]</dd>
-    <dt>CP and DP</dt>
-    <dd>\[ \text{CP} = \sum \text{CP parts} \qquad \text{DP} = \sum \text{DP parts} \]</dd>
-    <dt>γ (gamma)</dt>
-    <dd>\[ \gamma = \frac{\text{CP} - \text{DP}}{\text{CP} + \text{DP}} \]</dd>
+    <dt>Probability (Module 5)</dt>
+    <dd>\[ P = \frac{\text{Number of times x occurs}}{\text{Total number of events}} \]</dd>
+    <dt>Bounding rule (Module 5)</dt>
+    <dd>\[ 0 < P < 1 \]</dd>
+    <dt>Odds (Module 5)</dt>
+    <dd>\[ Odds(A) = \frac{ProbA}{Prob(NotA)} \]
+      \[ Odds = \frac{Prob}{(1-Prob)} \]</dd>
+    <dt>Hypotheses (Module 5)</dt>
+    <dd>\[ H_0: \mu_1 = \mu_2 \]
+      \[ H_1: \mu_1 < \mu_2 \]</dd>
+    <dt>z-score (Module 5)</dt>
+    <dd>\[ z = \frac{(x-\bar X)}{s} \]</dd>
   </dl>
 
-  <h2 id="keys">Keyboard shortcuts</h2>
-  <p class="keys-note"></p>
-  <table class="ref">
-    <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
-    <tbody id="keysBody"></tbody>
-  </table>
+  <h3>Module 6: Testing for Significance</h3>
+  <dl>
+    <dt>Confidence interval for a mean (Module 6)</dt>
+    <dd>\[ CI = \bar{X} \pm t_a(\frac{S}{\sqrt{n-1}}) \]</dd>
+    <dt>Degrees of freedom</dt>
+    <dd></dd>
+    <dt>Confidence interval for a proportion (Module 6)</dt>
+    <dd>\[ CI = p\pm t_a\sqrt\frac{p(1-p)}{n} \]</dd>
+    <dt>Confidence level (Module 6)</dt>
+    <dd>Confidence level \( = 1 - \alpha \), so \( \alpha = .05 = 95\% \) and \( \alpha = .01 = 99\% \)</dd>
+    <dt>One-sample t-test (Module 6)</dt>
+    <dd>\[ t = \dfrac{\bar{x} - \mu}{s / \sqrt{n}} \]
+      <p>\( H_0 \) = the two means are equal, or \( \bar{X} = \mu \)</p>
+      <p>\( H_1 \) = the two means are not equal, or \( \bar{X} \ne \mu \)</p></dd>
+    <dt>Critical values</dt>
+    <dd><p>95%: one-tailed 1.65, two-tailed 1.96</p>
+      <p>99%: one-tailed 2.33, two-tailed 2.58</p></dd>
+  </dl>
 
-  <section id="refcard" class="refcard">
-    <h2>Reference card</h2>
-    <p class="no-print"><button type="button" id="printCard">Print just the reference card</button></p>
+  <h3>Module 7: Chi-Square and Measures of Association</h3>
+  <dl>
+    <dt>Chi-square (Module 7)</dt>
+    <dd>\[ \chi ^{2} = \sum \dfrac{( f _{o} - f _{e} ) ^{2}}{f _{e}} \]</dd>
+    <dt>Frequency expected (Module 7)</dt>
+    <dd>\[ f _{e} = \dfrac{R M \times C M}{n} \]</dd>
+    <dt>Degrees of freedom for a crosstab (Module 7)</dt>
+    <dd>\[ df=(R-1)\times(C-1) \]</dd>
+    <dt>Cell percentage (Module 7)</dt>
+    <dd>\[ cell \; \% = \dfrac {cell \; count}{column \; total} \times 100 \]</dd>
+    <dt>Phi, 2x2 tables (Module 7)</dt>
+    <dd>\[ \phi = \sqrt{\frac{\chi^2}{n}} \]</dd>
+    <dt>Cramer's V, larger than 2x2 (Module 7)</dt>
+    <dd>\[ V = \sqrt{\frac{\chi^2}{n(k-1)}} \]</dd>
+    <dt>Gamma, ordinal by ordinal (Module 7)</dt>
+    <dd>\[ \gamma = \frac{CP-DP}{CP+DP} \]</dd>
+  </dl>
 
-    <h3>Symbols</h3>
-    <table class="ref">
-      <thead><tr><th scope="col">Symbol</th><th scope="col">Say it</th><th scope="col">Meaning</th><th scope="col">Shortcut</th></tr></thead>
-      <tbody id="symBody"></tbody>
-    </table>
-
-    <h3>Wrap tools</h3>
-    <table class="ref">
-      <thead><tr><th scope="col">Tool</th><th scope="col">Name</th><th scope="col">Meaning</th><th scope="col">Shortcut</th></tr></thead>
-      <tbody id="toolBody"></tbody>
-    </table>
-  </section>
-
-  </div>
-
-<script>
-(() => {
-  'use strict';
-  const { KINDS, SYMBOLS, BUTTONS, MORE_KEYS, esc, show, keysText } = DYSC;
-  const $ = (id) => document.getElementById(id);
-  const row = (cells) => '<tr>' + cells.map((c, i) => i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`).join('') + '</tr>';
-  const kbd = (keys) => `<kbd>${esc(keysText(keys))}</kbd>`;
-
-  $('symBody').innerHTML = SYMBOLS.map((s) =>
-    row([`<span class="ref-glyph">${show(s.sym)}</span>`, esc(s.say), esc(s.means), esc(keysText(s.keys))])).join('');
-
-  // Tidy fraction sits right after Fraction, as it does in the toolbar.
-  $('toolBody').innerHTML = Object.values(KINDS).filter((k) => !k.retired).flatMap((k) => {
-    const out = [row([`<span class="ref-glyph">${esc(k.label === 'Highlight' ? '' : k.label)}</span>`, esc(k.name), esc(k.means), esc(keysText(k.keys))])];
-    if (k === KINDS.frac) out.push(row(['', esc(BUTTONS.tidyFrac.name), esc(BUTTONS.tidyFrac.means), esc(keysText(BUTTONS.tidyFrac.keys))]));
-    return out;
-  }).join('');
-
-  const shortcuts = [
-    ...Object.values(BUTTONS).filter((b) => b.keys).map((b) => [b.keys, `${b.name}: ${b.means}`]),
-    ...Object.values(KINDS).filter((k) => !k.retired).map((k) => [k.keys, `${k.name}: ${k.means}`]),
-    ...MORE_KEYS.map((m) => [m.keys, m.means]),
-  ];
-  $('keysBody').innerHTML = shortcuts.map(([keys, what]) => row([kbd(keys), esc(what)])).join('');
-  document.querySelector('.keys-note').textContent = keysText(['mod']) === 'Cmd'
-    ? 'Shown for a Mac. On Windows, use Ctrl for Cmd and Alt for Option.'
-    : 'Shown for Windows and Linux. On a Mac, use Cmd for Ctrl and Option for Alt.';
-
-  $('printCard').addEventListener('click', () => {
-    document.body.classList.add('print-card');
-    window.print();
-  });
-  window.addEventListener('afterprint', () => document.body.classList.remove('print-card'));
-})();
-</script>
+  <h3>Module 8: Indices and Factor Analysis</h3>
+  <dl>
+    <dt>Index (Module 8)</dt>
+    <dd>\[ Index = (\sum x_1, x_2, ... , x_k) - X_{\sum min} \]</dd>
+    <dt>Scale (Module 8)</dt>
+    <dd>\[ Scale = [\sum (x_1 \times x_{1w}), (x_2 \times x_{2w}), ..., x_k] - x_{\sum min} \]</dd>
+  </dl>
 </body>
 </html>
