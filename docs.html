@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="dyscsheet.css">
 <script src="dyscsheet-data.js"></script>
+<script>
+  window.MathJax = { chtml: { scale: 1.15 }, options: { enableMenu: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
 </head>
 <body class="page">
   <p class="page-nav"><a href="./">← Back to dyscsheet</a> · <a href="crosstabs.html">Crosstabs</a> · <a href="gamma.html">Gamma</a> · <a href="about.html">About</a></p>
@@ -18,6 +22,138 @@
     <h1>Documentation / How To</h1>
     <p>Coming soon!</p>
   </div>
+
+<h2>Formulas</h2>
+<h3>Measures of Central Tendency</h3>
+<p>Median Location:</p>
+<p>\[ median location = (n+1) / 2 \]</p>
+<p>Median when the location falls between two scores:</p>
+<p>\[ a + b / 2 \]</p>
+<p>Mean:</p>
+<p>\[ \bar{X} = \frac{\sum x} {n} \]</body></p>
+<p>Range</p>
+<p>\[ Range = X_{Max} - X_{Min} \]</p>
+<p>Interquartile Range:</p>
+<p></p>\[ IRQ = X_{Q3} - X_{Q1} \]</html></p>
+Interquartile range
+
+\[ IRQ = X_{Q3} - X_{Q1} \]
+
+\[ IQR = X_{Q3} - X_{Q1} \]
+
+Average deviation (Module 4)
+
+\[ \bar{D} = \frac{\sum(x - \bar{X})}{n} \]
+
+Variance
+
+\[ \bar{D} = \frac{\sum(x - \bar{X})^2}{n-1} \]
+
+\[ s^2 = \frac{\sum(x-\bar{X})^2}{n-1} \]
+
+Standard deviation
+
+\[ s = \sqrt{\frac{\sum(x-\bar{X})^2}{n-1}} \]
+
+<h3>Module 5: Probability and Hypothesis Testing
+
+Probability (Module 5)
+
+\[ P = \frac{\text{Number of times x occurs}}{\text{Total number of events}} \]
+
+Bounding rule (Module 5)
+
+\[ 0 < P < 1 \]
+
+Odds (Module 5)
+
+\[ Odds(A) = \frac{ProbA}{Prob(NotA)} \]
+
+\[ Odds = \frac{Prob}{(1-Prob)} \]
+
+Hypotheses (Module 5)
+
+\[ H_0: \mu_1 = \mu_2 \]
+
+\[ H_1: \mu_1 < \mu_2 \]
+
+z-score (Module 5)
+
+\[ z = \frac{(x-\bar X)}{s} \]
+
+<h3>Module 6: Testing for Significance</h3>
+
+Confidence interval for a mean (Module 6)
+
+\[ CI = \bar{X} \pm t_a(\frac{S}{\sqrt{n-1}}) \]
+
+Degrees of freedom
+
+Confidence interval for a proportion (Module 6)
+
+\[ CI = p\pm t_a\sqrt\frac{p(1-p)}{n} \]
+
+Confidence level (Module 6)
+
+Confidence level \( = 1 - \alpha \), so \( \alpha = .05 = 95\% \) and \( \alpha = .01 = 99\% \)
+
+One-sample t-test (Module 6)
+
+\[ t = \dfrac{\bar{x} - \mu}{s / \sqrt{n}} \]
+
+\( H_0 \) = the two means are equal, or \( \bar{X} = \mu \)
+
+\( H_1 \) = the two means are not equal, or \( \bar{X} \ne \mu \)
+
+Critical values
+
+95%: one-tailed 1.65, two-tailed 1.96
+
+99%: one-tailed 2.33, two-tailed 2.58
+
+<h3>Module 7: Chi-Square and Measures of Association</h3>
+
+Chi-square (Module 7)
+
+\[ \chi ^{2} = \sum \dfrac{( f _{o} - f _{e} ) ^{2}}{f _{e}} \]
+
+Frequency expected (Module 7)
+
+\[ f _{e} = \dfrac{R M \times C M}{n} \]
+
+Degrees of freedom for a crosstab (Module 7)
+
+\[ df=(R-1)\times(C-1) \]
+
+Cell percentage (Module 7)
+
+\[ cell \; \% = \dfrac {cell \; count}{column \; total} \times 100 \]
+
+Phi, 2x2 tables (Module 7)
+
+\[ \phi = \sqrt{\frac{\chi^2}{n}} \]
+
+Cramer's V, larger than 2x2 (Module 7)
+
+\[ V = \sqrt{\frac{\chi^2}{n(k-1)}} \]
+
+Gamma, ordinal by ordinal (Module 7)
+
+\[ \gamma = \frac{CP-DP}{CP+DP} \]
+
+<h3>Module 8: Indices and Factor Analysis</h3>
+
+Index (Module 8)
+
+\[ Index = (\sum x_1, x_2, ... , x_k) - X_{\sum min} \]
+
+Scale (Module 8)
+
+\[ Scale = [\sum (x_1 \times x_{1w}), (x_2 \times x_{2w}), ..., x_k] - x_{\sum min} \]
+
+
+
+
 
   <div class="docs-content">
   <h1>Documentation / How To</h1>
@@ -33,6 +169,7 @@
       <li><a href="#output">LaTeX/MathJax output and Obsidian</a></li>
       <li><a href="#crosstabs">Crosstabs</a></li>
       <li><a href="#gamma">Gamma</a></li>
+      <li><a href="#formulas">Formulas</a></li>
       <li><a href="#keys">Keyboard shortcuts</a></li>
       <li><a href="#refcard">Reference card</a></li>
     </ul>
@@ -124,6 +261,48 @@
     <li>Tab moves through the boxes in the order of the method: every f<sub>o</sub>, then concordant starting at the top-left cell (across each row, then down), then discordant starting at the bottom-left cell (across each row, then up), then CP, DP and γ. Shift+Tab goes back. You can still click any box.</li>
     <li>Gamma sheets save in their own file, separate from crosstabs and your worksheet.</li>
   </ul>
+
+  <h2 id="formulas">Formulas</h2>
+  <p>These are the formulas for the boxes on the Crosstabs and Gamma pages. Work them out on the worksheet.</p>
+
+  <h3>Crosstabs (chi-square)</h3>
+  <dl>
+    <dt>Row margin</dt>
+    <dd>\[ \text{row margin} = \sum f_o \text{ in that row} \]</dd>
+    <dt>Column margin</dt>
+    <dd>\[ \text{column margin} = \sum f_o \text{ in that column} \]</dd>
+    <dt>n</dt>
+    <dd>\[ n = \sum \text{row margins} = \sum \text{column margins} \]</dd>
+    <dt>% (column percent)</dt>
+    <dd>\[ \% = \frac{f_o}{\text{column margin}} \times 100 \]</dd>
+    <dt>f<sub>e</sub> (expected)</dt>
+    <dd>\[ f_e = \frac{\text{row margin} \times \text{column margin}}{n} \]</dd>
+    <dt>χ² part</dt>
+    <dd>\[ \chi^2 \text{ part} = \frac{(f_o - f_e)^2}{f_e} \]</dd>
+    <dt>∑ χ²</dt>
+    <dd>\[ \chi^2 = \sum \frac{(f_o - f_e)^2}{f_e} \]</dd>
+    <dt>df</dt>
+    <dd>\[ \text{df} = (r - 1)(c - 1) \]
+      <p>r is the number of rows and c is the number of columns.</p></dd>
+    <dt>Critical value</dt>
+    <dd>Look it up in a chi-square table, using your df and your alpha (often \(\alpha = 0.05\)). If \(\chi^2\) is bigger than the critical value, reject the null hypothesis.</dd>
+  </dl>
+
+  <h3>Gamma</h3>
+  <dl>
+    <dt>C sum (concordant)</dt>
+    <dd>\[ \text{C sum} = \sum f_o \text{ below and to the right} \]</dd>
+    <dt>CP part</dt>
+    <dd>\[ \text{CP part} = f_o \times \text{C sum} \]</dd>
+    <dt>D sum (discordant)</dt>
+    <dd>\[ \text{D sum} = \sum f_o \text{ above and to the right} \]</dd>
+    <dt>DP part</dt>
+    <dd>\[ \text{DP part} = f_o \times \text{D sum} \]</dd>
+    <dt>CP and DP</dt>
+    <dd>\[ \text{CP} = \sum \text{CP parts} \qquad \text{DP} = \sum \text{DP parts} \]</dd>
+    <dt>γ (gamma)</dt>
+    <dd>\[ \gamma = \frac{\text{CP} - \text{DP}}{\text{CP} + \text{DP}} \]</dd>
+  </dl>
 
   <h2 id="keys">Keyboard shortcuts</h2>
   <p class="keys-note"></p>
