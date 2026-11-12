@@ -47,6 +47,7 @@ window.DYSC = (() => {
     { sym: 'tα', say: 't-alpha',   means: 'The critical t-value: the cutoff from the t-table for your α. If your t is further out than this, reject H₀.' },
     { sym: 'φ',  say: 'phi ("fy" or "fee")', means: 'Phi: a measure of association for a 2×2 table, from 0 (none) to 1 (perfect). It\'s worked out from χ².' },
     { sym: 'χ',  say: 'chi (rhymes with "sky")', means: 'Used in the chi-square (χ²) test, which compares the counts you got with the counts you expected.' },
+    { sym: 'χ²', say: 'chi-square', means: 'The chi-square statistic: add up (fo − fe)² ÷ fe for every cell. The bigger it is, the further your counts are from what you expected.' },
     { sym: 'x̄',  say: 'x-bar',     means: 'The sample mean: the average of your sample (add the values, divide by how many).' },
     { sym: 'ŷ',  say: 'y-hat',     means: 'The predicted y: what the regression line says y should be.' },
     { sym: '±',  say: 'plus or minus', means: 'Do both: add it and subtract it. Often used for a margin of error.' },

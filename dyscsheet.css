@@ -791,12 +791,15 @@ textarea.note {
   width: 2em;
   text-align: right;
 }
-.cmain {
+.cmath, .cnote, .src {
   flex: 1;
   min-width: 0;
 }
 .cmath {
   overflow-x: auto;
+}
+.cline.is-code {
+  align-items: baseline;
 }
 .cmath mjx-container[display="true"] {
   margin: 0.15em 0 !important;
@@ -808,7 +811,12 @@ textarea.note {
 }
 .src {
   margin: 0;
+  min-height: 1lh;
   white-space: pre-wrap;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.cline.is-code .cnote {
+  min-height: 1lh;
 }
 .err {
   color: var(--caution);

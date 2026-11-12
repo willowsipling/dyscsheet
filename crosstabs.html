@@ -116,6 +116,8 @@ DYSC.tableSheet({
   slots: [
     { key: 'fo', name: 'f<sub>o</sub>', say: 'f o', title: 'f<sub>o</sub>: observed' },
     { key: 'pct', name: '%', say: 'percent', title: '%' },
+    // A place to keep row margin × column margin before dividing by n, like C sum on the Gamma page.
+    { key: 'rc', name: 'RM × CM', say: 'row margin times column margin', title: 'RM × CM' },
     { key: 'fe', name: 'f<sub>e</sub>', say: 'f e', title: 'f<sub>e</sub>: expected' },
     { key: 'part', name: 'χ² part', say: 'chi-square part', title: 'χ² parts' },
   ],
@@ -134,7 +136,9 @@ DYSC.tableSheet({
       cm: () => down('fo', i),
       n: () => { all('rm'); all('cm'); },
       pct: () => { mark(`fo-${i}-${j}`); mark(`cm-${j}`); },
-      fe: () => { mark(`rm-${i}`); mark(`cm-${j}`); mark('n'); },
+      rc: () => { mark(`rm-${i}`); mark(`cm-${j}`); },
+      // With RM × CM hidden, f_e points back at the margins it's made from.
+      fe: () => { if (document.querySelector(`[data-k="rc-${i}-${j}"]`)) mark(`rc-${i}-${j}`); else { mark(`rm-${i}`); mark(`cm-${j}`); } mark('n'); },
       part: () => { mark(`fo-${i}-${j}`); mark(`fe-${i}-${j}`); },
       chi: () => all('part'),
       df: () => { all('rn'); all('cn'); },
