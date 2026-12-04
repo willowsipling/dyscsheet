@@ -1,20 +1,21 @@
-// The table sheets (Crosstabs, Gamma): a table of boxes to fill in, shared by each sheet's page.
+// The table sheets (Crosstabs, Gamma, Correlation): a table of boxes to fill in, shared by each sheet's page.
 // Labels say what each number is, never how to get it: nothing here is worked out or checked.
 // Each page gives its slots, what sits below the table, and any extra highlighting; this file
-// does the rest (layouts, typing, crosshair, toolbar, File menu, saving).
+// does the rest (layouts, typing, crosshair, toolbar, File menu, saving). A page that isn't a crosstab
+// (Correlation) draws its own boxes instead (cfg.draw), and its toolbar leaves out what it doesn't use.
 
 DYSC.tableSheet = (cfg) => {
   'use strict';
   const { esc } = DYSC;
   const $ = (id) => document.getElementById(id);
-  const MIN = 2, MAX = 6;
+  const MIN = cfg.minRows || 2, MAX = cfg.maxRows || 6;
   const range = (n) => [...Array(n).keys()];
-  const SLOTS = cfg.slots.filter(Boolean).map((s) => s.key);
-  const slot = Object.fromEntries(cfg.slots.filter(Boolean).map((s) => [s.key, s]));
+  const SLOTS = (cfg.slots || []).filter(Boolean).map((s) => s.key);
+  const slot = Object.fromEntries((cfg.slots || []).filter(Boolean).map((s) => [s.key, s]));
 
   // sh = { type, version, layout: 'a' (stacked cells) | 'c' (matched tables), rows, cols, on: { slot: shown? }, v: { key: typed text } }
   // Every box's text lives in v under its key, so shrinking the table or hiding a slot loses nothing.
-  const blank = () => ({ type: cfg.type, version: cfg.version, layout: 'a', rows: 2, cols: 2,
+  const blank = () => ({ type: cfg.type, version: cfg.version, layout: 'a', rows: cfg.rows || 2, cols: 2,
     on: Object.fromEntries(SLOTS.map((s) => [s, true])), v: {} });
 
   // This browser's preferences, not part of a saved sheet: zoom (one for every table sheet), and Crosshair for each sheet.
@@ -58,6 +59,29 @@ DYSC.tableSheet = (cfg) => {
   }
 
   function render() {
+    if (cfg.draw) {
+      $('main').innerHTML = cfg.draw({ rows: sh.rows, box, val });
+    } else {
+      renderTables();
+    }
+    document.querySelectorAll('[data-layout]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layout === sh.layout)));
+    $('rowCount').textContent = sh.rows;
+    $('rowLess').disabled = sh.rows <= MIN; $('rowMore').disabled = sh.rows >= MAX;
+    if ($('colCount')) {
+      $('colCount').textContent = sh.cols;
+      $('colLess').disabled = sh.cols <= MIN; $('colMore').disabled = sh.cols >= MAX;
+    }
+    if ($('crossMode')) $('crossMode').setAttribute('aria-pressed', String(crossOn()));
+    if ($('slotBoxes')) {
+      $('slotLabel').textContent = sh.layout === 'a' ? 'Show in each cell' : 'Tables to show';
+      // A null slot is a gap, so related checkboxes can share a column.
+      $('slotBoxes').innerHTML = cfg.slots.map((s) => s
+        ? `<label class="toggle"><input type="checkbox" value="${s.key}"${sh.on[s.key] ? ' checked' : ''}> <span>${s.name}</span></label>`
+        : '<span></span>').join('');
+    }
+  }
+
+  function renderTables() {
     const below = `<div class="below">${cfg.below.map(([name, k, label]) => pair(name, k, label)).join('')}</div>`;
     if (sh.layout === 'a') {
       // A left-out box keeps its space when others in the row have one, so each quantity sits at the same height across the row.
@@ -72,18 +96,6 @@ DYSC.tableSheet = (cfg) => {
         + frame((i, j) => `<td data-i="${i}" data-j="${j}">${has(s, i, j) ? box(`${s}-${i}-${j}`, cellLabel(s, i, j)) : ''}</td>`, cfg.margins && s === 'fo')
         + '</section>').join('') + '</div>' + below;
     }
-
-    document.querySelectorAll('[data-layout]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layout === sh.layout)));
-    $('rowCount').textContent = sh.rows;
-    $('colCount').textContent = sh.cols;
-    $('rowLess').disabled = sh.rows <= MIN; $('rowMore').disabled = sh.rows >= MAX;
-    $('colLess').disabled = sh.cols <= MIN; $('colMore').disabled = sh.cols >= MAX;
-    $('slotLabel').textContent = sh.layout === 'a' ? 'Show in each cell' : 'Tables to show';
-    if ($('crossMode')) $('crossMode').setAttribute('aria-pressed', String(crossOn()));
-    // A null slot is a gap, so related checkboxes can share a column.
-    $('slotBoxes').innerHTML = cfg.slots.map((s) => s
-      ? `<label class="toggle"><input type="checkbox" value="${s.key}"${sh.on[s.key] ? ' checked' : ''}> <span>${s.name}</span></label>`
-      : '<span></span>').join('');
   }
 
   // ---------- Typing ----------
@@ -157,9 +169,9 @@ DYSC.tableSheet = (cfg) => {
   document.querySelectorAll('[data-layout]').forEach((b) => b.addEventListener('click', change(() => { sh.layout = b.dataset.layout; })));
   $('rowLess').addEventListener('click', change(() => { sh.rows = Math.max(MIN, sh.rows - 1); }));
   $('rowMore').addEventListener('click', change(() => { sh.rows = Math.min(MAX, sh.rows + 1); }));
-  $('colLess').addEventListener('click', change(() => { sh.cols = Math.max(MIN, sh.cols - 1); }));
-  $('colMore').addEventListener('click', change(() => { sh.cols = Math.min(MAX, sh.cols + 1); }));
-  $('slotBoxes').addEventListener('change', (e) => { sh.on[e.target.value] = e.target.checked; store(); render(); });
+  if ($('colLess')) $('colLess').addEventListener('click', change(() => { sh.cols = Math.max(MIN, sh.cols - 1); }));
+  if ($('colMore')) $('colMore').addEventListener('click', change(() => { sh.cols = Math.min(MAX, sh.cols + 1); }));
+  if ($('slotBoxes')) $('slotBoxes').addEventListener('change', (e) => { sh.on[e.target.value] = e.target.checked; store(); render(); });
   if ($('crossMode')) $('crossMode').addEventListener('click', () => {
     prefs.cross = { ...prefs.cross, [cfg.type]: !crossOn() };
     savePrefs(); render();

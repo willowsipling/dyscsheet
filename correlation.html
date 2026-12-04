@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dyscsheet correlation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="dyscsheet.css">
+<script src="dyscsheet-data.js"></script>
+<script src="dyscsheet-tables.js"></script>
+</head>
+<body class="ct">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="title-row">
+        <h1>dysc<span>sheet</span> <span class="view-name">correlation</span></h1>
+        <nav class="menubar" aria-label="Menus">
+          <div class="menu-wrap">
+            <button class="menu-title" aria-expanded="false" aria-controls="fileMenu">File</button>
+            <div class="menu" id="fileMenu" hidden>
+              <button id="newPage" class="menu-item danger">New correlation sheet</button>
+              <button id="open" class="menu-item">Open file</button>
+              <input type="file" id="fileInput" accept=".json,application/json" hidden>
+              <button id="save" class="menu-item">Save file</button>
+              <button id="print" class="menu-item">Print / PDF</button>
+            </div>
+          </div>
+          <div class="menu-wrap">
+            <button class="menu-title" aria-expanded="false" aria-controls="editMenu">Edit</button>
+            <div class="menu" id="editMenu" hidden>
+              <button id="undo" class="menu-item">Undo</button>
+              <button id="redo" class="menu-item">Redo</button>
+              <hr>
+              <button id="cutBtn" class="menu-item">Cut</button>
+              <button id="copyBtn" class="menu-item">Copy</button>
+              <button id="pasteBtn" class="menu-item">Paste</button>
+            </div>
+          </div>
+          <div class="menu-wrap">
+            <button class="menu-title" aria-expanded="false" aria-controls="viewMenu">View</button>
+            <div class="menu" id="viewMenu" hidden>
+              <span class="zoom">Zoom
+                <button id="zoomOut" aria-label="Zoom out">−</button>
+                <button id="zoomReset">100%</button>
+                <button id="zoomIn" aria-label="Zoom in">+</button>
+              </span>
+            </div>
+          </div>
+          <div class="menu-wrap">
+            <button class="menu-title" aria-expanded="false" aria-controls="sheetsMenu">Sheets</button>
+            <div class="menu" id="sheetsMenu" hidden>
+              <a class="menu-item" href="./">Worksheet</a>
+              <a class="menu-item" href="crosstabs.html">Crosstabs</a>
+              <a class="menu-item" href="gamma.html">Gamma</a>
+              <a class="menu-item" href="correlation.html" aria-current="page">Correlation</a>
+            </div>
+          </div>
+        </nav>
+        <a href="docs.html">Documentation / How To</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="ribbon">
+        <div class="group" role="group" aria-label="Size">
+          <div class="group-body">
+            <span class="stepper">Cases
+              <button id="rowLess" aria-label="One less case">−</button>
+              <span id="rowCount" class="count"></span>
+              <button id="rowMore" aria-label="One more case">+</button>
+            </span>
+          </div>
+          <span class="group-label">Size</span>
+        </div>
+        <div class="group" role="group" aria-label="Modes">
+          <div class="group-body">
+            <button id="crossMode" aria-pressed="false">Crosshair</button>
+          </div>
+          <span class="group-label">Modes</span>
+        </div>
+      </div>
+      <div class="ct-status" id="status" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <div class="ct-scroll">
+    <main class="wrap ct-main" id="main"></main>
+  </div>
+
+<script>
+// Pearson's r by hand, as taught in class: a table of cases with x, y, x², y² and xy, and their sums;
+// then the formula, filled in and worked down one line at a time to r, and r² = (r)(r).
+// Nothing is added or multiplied here. With Crosshair on, a plum border marks the boxes the one
+// you're in is made from, the same as on Gamma. (See dyscsheet-tables.js.)
+const COLS = [
+  { j: 'x', sym: 'x' }, { j: 'y', sym: 'y' },
+  { j: 'x2', sym: 'x<sup>2</sup>', say: 'x squared' },
+  { j: 'y2', sym: 'y<sup>2</sup>', say: 'y squared' },
+  { j: 'xy', sym: 'xy', say: 'x times y' },
+];
+// Each column's sum, in the Sum row.
+const SUM = { x: 'sx', y: 'sy', x2: 'sx2', y2: 'sy2', xy: 'sxy' };
+const SUM_SAY = { x: 'Sum of x', y: 'Sum of y', x2: 'Sum of x squared', y2: 'Sum of y squared', xy: 'Sum of x y' };
+
+const S = '∑';
+const sq = '<sup>2</sup>';
+const frac = (top, bottom) => `<span class="frac"><span class="f-top">${top}</span><span class="f-bot">${bottom}</span></span>`;
+const root = (inside) => `<span class="root"><span class="r-sign" aria-hidden="true">√</span><span class="r-in">${inside}</span></span>`;
+const say = (text) => `<p class="say">${text}</p>`;
+const step = (lhs, ...parts) => `<div class="step"><span class="lhs">${lhs} =</span>${parts.join('<span class="op">=</span>')}</div>`;
+
+DYSC.tableSheet({
+  store: 'dyscsheet.correlation.v1',
+  type: 'dyscsheet-correlation',
+  version: 1,
+  noun: 'correlation sheet',
+  fileName: 'dyscsheet-correlation.json',
+  rows: 5, minRows: 2, maxRows: 30,
+  draw: ({ rows, box, val }) => {
+    const caseName = (i) => val(`rn-${i}`) || `case ${i + 1}`;
+    const b = (k, label) => box(k, label);
+
+    // ---------- The table ----------
+    const head = `<tr><th data-j="c"><span class="sym">case</span>${box('cn-c', 'Name for the cases', 'name')}</th>`
+      + COLS.map((c) => `<th data-j="${c.j}"><span class="sym">${c.sym}</span>`
+        + (c.j === 'x' || c.j === 'y' ? box(`cn-${c.j}`, `Name for ${c.j}`, 'name') : '') + '</th>').join('') + '</tr>';
+    const body = [...Array(rows).keys()].map((i) => `<tr><th data-i="${i}" data-j="c">${box(`rn-${i}`, `Case ${i + 1} name`, 'name')}</th>`
+      + COLS.map((c) => `<td data-i="${i}" data-j="${c.j}">${b(`${c.j}-${i}`, `${c.say || c.j}, ${caseName(i)}`)}</td>`).join('') + '</tr>').join('');
+    const foot = `<tr><th class="total" data-i="s" data-j="c"><label class="slot"><span class="slot-name">Sum, n =</span>${b('n', 'n, the number of cases')}</label></th>`
+      + COLS.map((c) => `<td class="total" data-i="s" data-j="${c.j}">${b(SUM[c.j], SUM_SAY[c.j])}</td>`).join('') + '</tr>';
+    const table = `<div class="xtab-scroll"><table class="x corr">${head}${body}${foot}</table></div>`;
+
+    // ---------- The formula, worked down ----------
+    const formula = step('r',
+      frac(`n${S}xy − (${S}x)(${S}y)`, root(`[n${S}x${sq} − (${S}x)${sq}][n${S}y${sq} − (${S}y)${sq}]`)));
+    const plugIn = step('r', frac(
+      `${b('pn1', 'n, in n times sum of x y')}(${b('pxy', 'Sum of x y, in n times sum of x y')}) − (${b('px1', 'Sum of x, in sum of x times sum of y')})(${b('py1', 'Sum of y, in sum of x times sum of y')})`,
+      root(`[${b('pn2', 'n, in n times sum of x squared')}(${b('px2', 'Sum of x squared')}) − (${b('px3', 'Sum of x, to be squared')})${sq}]`
+        + `[${b('pn3', 'n, in n times sum of y squared')}(${b('py2', 'Sum of y squared')}) − (${b('py3', 'Sum of y, to be squared')})${sq}]`)));
+    const multiplied = step('r', frac(
+      `${b('nxy', 'n times sum of x y')} − ${b('xsy', 'Sum of x times sum of y')}`,
+      root(`[${b('nx2', 'n times sum of x squared')} − ${b('sxq', 'Sum of x, squared')}][${b('ny2', 'n times sum of y squared')} − ${b('syq', 'Sum of y, squared')}]`)));
+    const subtracted = step('r', frac(b('num', 'Numerator'),
+      root(`(${b('dx', 'x part: n times sum of x squared, minus sum of x squared')})(${b('dy', 'y part: n times sum of y squared, minus sum of y squared')})`)));
+    const product = step('r', frac(b('num5', 'Numerator'), root(b('prod', 'x part times y part'))));
+    const rooted = step('r', frac(b('rnum', 'Numerator'), b('den', 'Denominator, the square root')));
+    const divided = step('r', b('r', 'r'));
+    const determination = step(`r${sq}`, `(${b('rr1', 'r')})(${b('rr2', 'r')})`, b('r2', 'r squared, the coefficient of determination'));
+
+    return table + '<div class="work">' + [formula, say('Load the formula.'), plugIn, say('Simplify.'), multiplied,
+      say('Simplify.'), subtracted, say('Simplify.'), product, say('Simplify.'), rooted, say('Simplify.'), divided,
+      say('To determine the Coefficient of Determination:'), determination].join('') + '</div>'
+      // Room to write out the interpretation. It wraps, and grows as you type.
+      + `<textarea class="say-box" data-k="note" rows="2" aria-label="Show your work" placeholder="Show your work!">${DYSC.esc(val('note'))}</textarea>`
+      // A text box prints at its on-screen height, so a print page (narrower) would cut the text off.
+      // This copy of the text prints instead, and is as tall as the text needs on paper.
+      + `<div class="say-print" aria-hidden="true">${DYSC.esc(val('note'))}</div>`;
+  },
+  // Tab goes: the names at the top, then across each case (name, x, y, x², y², xy) and down,
+  // then the Sum row, then the formula line by line, numerator before denominator.
+  tabOrder: (rows) => [
+    'cn-c', 'cn-x', 'cn-y',
+    ...[...Array(rows).keys()].flatMap((i) => [`rn-${i}`, ...COLS.map((c) => `${c.j}-${i}`)]),
+    'n', ...COLS.map((c) => SUM[c.j]),
+    'pn1', 'pxy', 'px1', 'py1', 'pn2', 'px2', 'px3', 'pn3', 'py2', 'py3',
+    'nxy', 'xsy', 'nx2', 'sxq', 'ny2', 'syq',
+    'num', 'dx', 'dy',
+    'num5', 'prod', 'rnum', 'den', 'r',
+    'rr1', 'rr2', 'r2', 'note',
+  ],
+  // What each box is made from. A key is "x2-3" (x², case 4) or a name like "nxy" (see the page above).
+  onFocus: ({ slot, i, mark }) => {
+    const all = (col) => mark(`[data-k^="${col}-"]`);
+    const from = {
+      x2: () => mark(`x-${i}`),
+      y2: () => mark(`y-${i}`),
+      xy: () => { mark(`x-${i}`); mark(`y-${i}`); },
+      n: () => all('rn'),
+      sx: () => all('x'), sy: () => all('y'), sx2: () => all('x2'), sy2: () => all('y2'), sxy: () => all('xy'),
+      pn1: 'n', pn2: 'n', pn3: 'n', pxy: 'sxy', px1: 'sx', px3: 'sx', py1: 'sy', py3: 'sy', px2: 'sx2', py2: 'sy2',
+      nxy: ['pn1', 'pxy'], xsy: ['px1', 'py1'], nx2: ['pn2', 'px2'], sxq: 'px3', ny2: ['pn3', 'py2'], syq: 'py3',
+      num: ['nxy', 'xsy'], dx: ['nx2', 'sxq'], dy: ['ny2', 'syq'],
+      num5: 'num', prod: ['dx', 'dy'], rnum: 'num5', den: 'prod', r: ['rnum', 'den'],
+      rr1: 'r', rr2: 'r', r2: ['rr1', 'rr2'],
+    }[slot];
+    if (typeof from === 'function') from();
+    else if (from) [].concat(from).forEach(mark);
+  },
+});
+
+// The text box at the bottom grows to fit what's in it: as you type, and whenever the sheet is drawn again
+// (undo, open, more or fewer cases). Browsers that can size it on their own (field-sizing) still get this.
+const grow = (t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+const main = document.getElementById('main');
+main.addEventListener('input', (e) => {
+  if (!e.target.matches('.say-box')) return;
+  grow(e.target);
+  main.querySelector('.say-print').textContent = e.target.value;
+});
+new MutationObserver(() => main.querySelectorAll('.say-box').forEach(grow)).observe(main, { childList: true });
+main.querySelectorAll('.say-box').forEach(grow);
+</script>
+</body>
+</html>
